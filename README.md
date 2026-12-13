@@ -200,6 +200,6 @@ Portfolio: https://atef-akbar-ezaz.vercel.app
 
 <div align="center">
 
-Made with care for readers. Add a book, borrow a book, return a book.
+Add a book, borrow a book, return a book.
 
 </div>

@@ -5,7 +5,8 @@ import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 
 const globalForMongo = globalThis as unknown as { _mongo?: MongoClient };
-const client = globalForMongo._mongo ?? new MongoClient(process.env.MONGODB_URI!);
+const client =
+  globalForMongo._mongo ?? new MongoClient(process.env.MONGODB_URI!);
 if (process.env.NODE_ENV !== "production") globalForMongo._mongo = client;
 const db = client.db(process.env.MONGODB_DB || "booknook");
 
