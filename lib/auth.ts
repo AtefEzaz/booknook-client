@@ -11,6 +11,8 @@ if (process.env.NODE_ENV !== "production") globalForMongo._mongo = client;
 const db = client.db(process.env.MONGODB_DB || "booknook");
 
 export const auth = betterAuth({
+  trustedOrigins: [process.env.NEXT_PUBLIC_APP_URL!, "http://localhost:3000"],
+
   database: mongodbAdapter(db, { client }),
   baseURL: process.env.BETTER_AUTH_URL,
   emailAndPassword: { enabled: true, autoSignIn: false, minPasswordLength: 6 },
