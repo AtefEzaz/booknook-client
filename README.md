@@ -14,7 +14,7 @@
 ![Express](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
 
-**Live site:** https://YOUR-CLIENT-URL.vercel.app
+**Live site:** https://booknook-client-xi-vert.vercel.app
 
 </div>
 
