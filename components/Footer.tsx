@@ -30,7 +30,7 @@ export default function Footer() {
           </h3>
           <ul className="space-y-1 text-sm text-base-content/80">
             <li>hello@booknook.com</li>
-            <li>+880 1772-839263</li>
+            <li>+880 1772-83 9263</li>
             <li>House 285/b, Block E, Bashundhara R/A, Dhaka</li>
           </ul>
         </div>
@@ -54,7 +54,14 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-brass/40 py-4 text-center font-mono text-xs text-base-content/60">
-        © 2026 BookNook. All rights reserved.
+        © 2026 BookNook. All rights reserved. Developed by{" "}
+        <Link
+          href="https://atef-akbar-ezaz.vercel.app"
+          target="_blank"
+          className="text-primary hover:underline"
+        >
+          Md. Atef Akbar Ezaz
+        </Link>
       </div>
     </footer>
   );
