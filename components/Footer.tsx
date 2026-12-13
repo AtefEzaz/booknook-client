@@ -29,7 +29,7 @@ export default function Footer() {
             Visit the desk
           </h3>
           <ul className="space-y-1 text-sm text-base-content/80">
-            <li>hello@booknook.example</li>
+            <li>hello@booknook.com</li>
             <li>+880 1772-839263</li>
             <li>House 285/b, Block E, Bashundhara R/A, Dhaka</li>
           </ul>
