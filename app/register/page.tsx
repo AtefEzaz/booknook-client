@@ -51,32 +51,63 @@ export default function RegisterPage() {
     <div className="mx-auto flex w-full max-w-md px-5 py-14">
       <PageTitle title="Register" />
       <div className="catalog-card w-full p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">New member</p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Join BookNook</h1>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
+          New member
+        </p>
+        <h1 className="mt-1 font-display text-3xl font-semibold">
+          Join BookNook
+        </h1>
         <div className="double-rule my-4 w-20" />
 
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Name</span>
-            <input name="name" required className="input w-full" placeholder="Your full name" />
+            <input
+              name="name"
+              required
+              className="input w-full"
+              placeholder="Your full name"
+            />
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Email</span>
-            <input name="email" type="email" required className="input w-full" placeholder="you@example.com" />
+            <input
+              name="email"
+              type="email"
+              required
+              className="input w-full"
+              placeholder="you@example.com"
+            />
           </label>
-          <label className="block">
+          {/* <label className="block">
             <span className="mb-1 block text-sm font-medium">Photo URL</span>
             <input name="photo" type="url" className="input w-full" placeholder="https://..." />
-          </label>
+          </label> */}
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Password</span>
-            <input name="password" type="password" required className="input w-full" placeholder="Min 6 chars, Aa"
-              onChange={(e) => setPwError(e.target.value ? validatePassword(e.target.value) : "")} />
-            {pwError && <span className="mt-1 block text-sm text-error">{pwError}</span>}
+            <input
+              name="password"
+              type="password"
+              required
+              className="input w-full"
+              placeholder="Min 6 chars, Aa"
+              onChange={(e) =>
+                setPwError(
+                  e.target.value ? validatePassword(e.target.value) : "",
+                )
+              }
+            />
+            {pwError && (
+              <span className="mt-1 block text-sm text-error">{pwError}</span>
+            )}
           </label>
           {error && <p className="text-sm text-error">{error}</p>}
           <button className="btn btn-primary w-full" disabled={busy}>
-            {busy ? <span className="loading loading-spinner loading-sm" /> : "Register"}
+            {busy ? (
+              <span className="loading loading-spinner loading-sm" />
+            ) : (
+              "Register"
+            )}
           </button>
         </form>
 
@@ -84,7 +115,9 @@ export default function RegisterPage() {
         <GoogleButton callbackURL="/" />
         <p className="mt-6 text-center text-sm">
           Already a member?{" "}
-          <Link href="/login" className="font-semibold text-primary underline">Login</Link>
+          <Link href="/login" className="font-semibold text-primary underline">
+            Login
+          </Link>
         </p>
       </div>
     </div>
