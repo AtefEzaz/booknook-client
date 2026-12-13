@@ -12,6 +12,14 @@ const db = client.db(process.env.MONGODB_DB || "booknook");
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
   baseURL: process.env.BETTER_AUTH_URL,
+  user: {
+    additionalFields: {
+      phone: { type: "string", required: false },
+      address: { type: "string", required: false },
+      city: { type: "string", required: false },
+      bio: { type: "string", required: false },
+    },
+  },
   emailAndPassword: { enabled: true, autoSignIn: false, minPasswordLength: 6 },
   socialProviders: {
     google: {
