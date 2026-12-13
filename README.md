@@ -4,7 +4,7 @@
 
 **A small online library. Add a book, borrow a book, return a book.**
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-Visit-7a2e2a?style=for-the-badge)](https://YOUR-CLIENT-URL.vercel.app)
+[![Live Site](https://img.shields.io/badge/Live%20Site-Visit-7a2e2a?style=for-the-badge)](https://booknook-client-xi-vert.vercel.app)
 [![API](https://img.shields.io/badge/API-Online-2f4a3c?style=for-the-badge)](https://booknook-server-orpin.vercel.app)
 
 ![Next.js](https://img.shields.io/badge/Next.js-App%20Router-000000?logo=nextdotjs&logoColor=white)
@@ -55,39 +55,39 @@ The interface follows a "reading room" idea: warm paper tones, serif headings, c
 
 ## Challenge Features
 
-| Challenge | How it is done |
-|---|---|
-| **Available copies** | Each book has a total and an available count. Borrowing lowers the count by one and returning raises it by one, both with MongoDB `$inc`. At zero copies the button is disabled and reads "Not Available". |
-| **No double borrow** | A member cannot hold the same book twice. The API checks first, and a unique database index on book and member acts as a second guard. A rejected attempt shows an error toast. |
-| **JWT security** | Protected API routes require a signed JWT. The server verifies it and takes the member's identity only from the token. |
-| **Dark / light theme** | A toggle in the navbar switches themes and remembers the choice. |
-| **Animation** | Framer Motion card reveals, a stamped due date and a Swiper slider. |
+| Challenge              | How it is done                                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Available copies**   | Each book has a total and an available count. Borrowing lowers the count by one and returning raises it by one, both with MongoDB `$inc`. At zero copies the button is disabled and reads "Not Available". |
+| **No double borrow**   | A member cannot hold the same book twice. The API checks first, and a unique database index on book and member acts as a second guard. A rejected attempt shows an error toast.                            |
+| **JWT security**       | Protected API routes require a signed JWT. The server verifies it and takes the member's identity only from the token.                                                                                     |
+| **Dark / light theme** | A toggle in the navbar switches themes and remembers the choice.                                                                                                                                           |
+| **Animation**          | Framer Motion card reveals, a stamped due date and a Swiper slider.                                                                                                                                        |
 
 ## Tech Stack
 
-| Area | Tools |
-|---|---|
-| Framework | Next.js (App Router), React, TypeScript |
-| Styling | Tailwind CSS, DaisyUI with custom "paper" and "lamplight" themes |
-| Authentication | Better Auth, MongoDB adapter, JWT plugin, Google OAuth |
-| UI and motion | Swiper.js, Framer Motion, Sonner toasts, React Icons |
-| Images | imgbb upload API |
-| Backend | Express.js and MongoDB, in a separate repository |
-| Hosting | Vercel (client and server deployed separately) |
+| Area           | Tools                                                            |
+| -------------- | ---------------------------------------------------------------- |
+| Framework      | Next.js (App Router), React, TypeScript                          |
+| Styling        | Tailwind CSS, DaisyUI with custom "paper" and "lamplight" themes |
+| Authentication | Better Auth, MongoDB adapter, JWT plugin, Google OAuth           |
+| UI and motion  | Swiper.js, Framer Motion, Sonner toasts, React Icons             |
+| Images         | imgbb upload API                                                 |
+| Backend        | Express.js and MongoDB, in a separate repository                 |
+| Hosting        | Vercel (client and server deployed separately)                   |
 
 ## Pages and Access
 
-| Route | Access | Purpose |
-|---|---|---|
-| `/` | Public | Hero slider, New Arrivals, How Borrowing Works, Browse by Shelf |
-| `/books` | Public | All books in a grid with search and category filter |
-| `/books/[id]` | Private | Full book details and the Borrow button |
-| `/add-book` | Private | Add a new book |
-| `/my-books` | Private | Edit or delete the books you added |
-| `/my-borrows` | Private | Books you borrowed, with a Return button |
-| `/profile` | Private | View and edit your profile |
-| `/login`, `/register` | Public | Authentication |
-| any other path | Public | Custom 404 page |
+| Route                 | Access  | Purpose                                                         |
+| --------------------- | ------- | --------------------------------------------------------------- |
+| `/`                   | Public  | Hero slider, New Arrivals, How Borrowing Works, Browse by Shelf |
+| `/books`              | Public  | All books in a grid with search and category filter             |
+| `/books/[id]`         | Private | Full book details and the Borrow button                         |
+| `/add-book`           | Private | Add a new book                                                  |
+| `/my-books`           | Private | Edit or delete the books you added                              |
+| `/my-borrows`         | Private | Books you borrowed, with a Return button                        |
+| `/profile`            | Private | View and edit your profile                                      |
+| `/login`, `/register` | Public  | Authentication                                                  |
+| any other path        | Public  | Custom 404 page                                                 |
 
 ## Architecture
 
@@ -104,16 +104,16 @@ The client owns the website and all login work. The server owns the book and bor
 
 ### API endpoints (server repository)
 
-| Method | Route | Access | Purpose |
-|---|---|---|---|
-| GET | `/books` | Public | List books (supports newest-first and limit) |
-| GET | `/books/:id` | Public | One book |
-| POST | `/books` | JWT | Add a book |
-| PATCH | `/books/:id` | JWT, owner | Update a book |
-| DELETE | `/books/:id` | JWT, owner | Delete a book |
-| POST | `/borrows` | JWT | Borrow a book |
-| GET | `/borrows` | JWT | The signed-in member's borrows |
-| DELETE | `/borrows/:id` | JWT | Return a book |
+| Method | Route          | Access     | Purpose                                      |
+| ------ | -------------- | ---------- | -------------------------------------------- |
+| GET    | `/books`       | Public     | List books (supports newest-first and limit) |
+| GET    | `/books/:id`   | Public     | One book                                     |
+| POST   | `/books`       | JWT        | Add a book                                   |
+| PATCH  | `/books/:id`   | JWT, owner | Update a book                                |
+| DELETE | `/books/:id`   | JWT, owner | Delete a book                                |
+| POST   | `/borrows`     | JWT        | Borrow a book                                |
+| GET    | `/borrows`     | JWT        | The signed-in member's borrows               |
+| DELETE | `/borrows/:id` | JWT        | Return a book                                |
 
 ## Security
 
@@ -144,12 +144,12 @@ npm run dev
 
 The app runs at `http://localhost:3000`. Start the server first so books can load.
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production build |
-| `npm run lint` | Check the code with ESLint |
+| Command         | Purpose                      |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm start`     | Run the production build     |
+| `npm run lint`  | Check the code with ESLint   |
 
 ## Environment Variables
 
