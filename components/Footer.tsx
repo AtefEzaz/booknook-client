@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { FaFacebookF, FaGithub, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import {
+  FaFacebookF,
+  FaGithub,
+  FaInstagram,
+  FaXTwitter,
+} from "react-icons/fa6";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -15,23 +20,33 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm text-base-content/70">
-            A small library run by its readers. Shelve a book, borrow one for two weeks, hand it back.
+            A small library run by its readers. Shelve a book, borrow one for
+            two weeks, hand it back.
           </p>
         </div>
         <div>
-          <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">Visit the desk</h3>
+          <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">
+            Visit the desk
+          </h3>
           <ul className="space-y-1 text-sm text-base-content/80">
             <li>hello@booknook.example</li>
-            <li>+880 1700-000000</li>
-            <li>House 12, Block C, Bashundhara R/A, Dhaka</li>
+            <li>+880 1772-839263</li>
+            <li>House 285/b, Block E, Bashundhara R/A, Dhaka</li>
           </ul>
         </div>
         <div>
-          <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">Follow along</h3>
+          <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">
+            Follow along
+          </h3>
           <div className="flex gap-3">
             {socials.map(({ icon: Icon, href, label }) => (
-              <Link key={label} href={href} target="_blank" aria-label={label}
-                className="flex h-10 w-10 items-center justify-center border border-brass text-base-content hover:bg-primary hover:text-primary-content">
+              <Link
+                key={label}
+                href={href}
+                target="_blank"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center border border-brass text-base-content hover:bg-primary hover:text-primary-content"
+              >
                 <Icon size={16} />
               </Link>
             ))}
