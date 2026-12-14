@@ -34,7 +34,6 @@ export default function RegisterPage() {
       name: String(fd.get("name")).trim(),
       email: String(fd.get("email")),
       password,
-      image: String(fd.get("photo")).trim() || undefined,
     });
     setBusy(false);
     if (error) {
@@ -63,10 +62,6 @@ export default function RegisterPage() {
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Email</span>
             <input name="email" type="email" required className="input w-full" placeholder="you@example.com" />
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">Photo URL</span>
-            <input name="photo" type="url" className="input w-full" placeholder="https://..." />
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Password</span>
