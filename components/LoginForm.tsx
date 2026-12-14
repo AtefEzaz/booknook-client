@@ -37,33 +37,57 @@ export default function LoginForm() {
       return;
     }
     toast.success("Welcome back!");
-    router.push(callbackUrl);
+    // router.push(callbackUrl);
+    window.location.href = callbackUrl; // router.push-এর বদলে
   }
 
   return (
     <div className="mx-auto flex w-full max-w-md px-5 py-14">
       <PageTitle title="Login" />
       <div className="catalog-card w-full p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">Member card</p>
-        <h1 className="mt-1 font-display text-3xl font-semibold">Log in to BookNook</h1>
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
+          Member card
+        </p>
+        <h1 className="mt-1 font-display text-3xl font-semibold">
+          Log in to BookNook
+        </h1>
         <div className="double-rule my-4 w-20" />
 
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Email</span>
-            <input name="email" type="email" required className="input w-full" placeholder="you@example.com" />
+            <input
+              name="email"
+              type="email"
+              required
+              className="input w-full"
+              placeholder="you@example.com"
+            />
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Password</span>
-            <input name="password" type="password" required className="input w-full" placeholder="Your password" />
+            <input
+              name="password"
+              type="password"
+              required
+              className="input w-full"
+              placeholder="Your password"
+            />
           </label>
-          <button type="button" className="link text-sm text-primary"
-            onClick={() => toast.info("Password reset isn't available yet.")}>
+          <button
+            type="button"
+            className="link text-sm text-primary"
+            onClick={() => toast.info("Password reset isn't available yet.")}
+          >
             Forget password?
           </button>
           {error && <p className="text-sm text-error">{error}</p>}
           <button className="btn btn-primary w-full" disabled={busy}>
-            {busy ? <span className="loading loading-spinner loading-sm" /> : "Login"}
+            {busy ? (
+              <span className="loading loading-spinner loading-sm" />
+            ) : (
+              "Login"
+            )}
           </button>
         </form>
 
@@ -71,7 +95,10 @@ export default function LoginForm() {
         <GoogleButton callbackURL={callbackUrl} />
         <p className="mt-6 text-center text-sm">
           New here?{" "}
-          <Link href="/register" className="font-semibold text-primary underline">
+          <Link
+            href="/register"
+            className="font-semibold text-primary underline"
+          >
             Create an account
           </Link>
         </p>
